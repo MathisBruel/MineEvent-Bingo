@@ -24,6 +24,7 @@ public class Team {
     private Date lastAchievement;
     private HashMap<Achievements, Boolean> achievements;
     private org.bukkit.scoreboard.Team sbTeam;
+    private int timerEnd;
 
 
     public Team(String name, ChatColor color, Location spawn) {
@@ -45,6 +46,7 @@ public class Team {
             this.sbTeam.setAllowFriendlyFire(false);
             this.sbTeam.setCanSeeFriendlyInvisibles(true);
         }
+        this.timerEnd = 0;
     }
 
     public String getName() {
@@ -95,6 +97,22 @@ public class Team {
         this.achievements = achievements;
     }
 
+    public org.bukkit.scoreboard.Team getSbTeam() {
+        return sbTeam;
+    }
+
+    public void setSbTeam(org.bukkit.scoreboard.Team sbTeam) {
+        this.sbTeam = sbTeam;
+    }
+
+    public int getTimerEnd() {
+        return timerEnd;
+    }
+
+    public void setTimerEnd(int timerEnd) {
+        this.timerEnd = timerEnd;
+    }
+
     public void save() {
         File folder = new File(Main.getInstance().getDataFolder(), "teams");
         if (!folder.exists()) {
@@ -113,6 +131,7 @@ public class Team {
             achievementNames.put(entry.getKey().name(), entry.getValue());
         }
         config.set("achievements", achievementNames);
+        config.set("timerEnd", this.timerEnd);
 
         try {
             config.save(file);
@@ -142,6 +161,7 @@ public class Team {
             team.setPlayers(players);
             team.setLastAchievement(lastAchievement);
             team.setAchievements(achievements);
+            team.setTimerEnd(config.getInt("timerEnd"));
             Main.getManager().getGame().addTeam(team);
         }
 

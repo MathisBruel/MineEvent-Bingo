@@ -99,7 +99,7 @@ public class Runnable extends BukkitRunnable {
                         "§r",
                         "            §r\u0296",
                         "§b§lStatut: §r§7Démarrage",
-                        "§b§lDébut dans: §r§7" + startTimer + "s",
+                        "§b§lDébut dans: §r§7" + (startTimer-1) + "s",
                         "§7§l┈┈┈┈┈┈┈┈┈◦• ۞ •◦┈┈┈┈┈┈┈┈┈",
                         "§7",
                         "§b§lEquipe: §r§7" + (team == null ? "Aucune" : team.getName()),
@@ -197,7 +197,7 @@ public class Runnable extends BukkitRunnable {
                 Main.getManager().sendBroadcast(Main.getPrefix() + "§7La partie a démarré !");
                 Main.getManager().sendBroadcast(Main.getPrefix() + "§7Bon jeu à tous !");
                 Main.getManager().sendSound(org.bukkit.Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
-                Main.getManager().sendTitle("\u1E9E", "§6La partie a démarré ! §e§lBonne chance");
+                Main.getManager().sendTitle("\u1E9E", "§bLa partie a démarré ! §6§lBonne chance");
 
                 Main.getManager().getGame().save();
                 Main.getManager().tpTeamSpawn();
@@ -211,7 +211,7 @@ public class Runnable extends BukkitRunnable {
                         "§r", "§r", "§r",
                         "§r",
                         "            §r\u0296",
-                        "§b§lTimer: §r§7" + Utils.getTimeFormat(time),
+                        "§b§lTimer: §r§7" + (team.isAllAchievementsDone() ? "Terminé en " + Utils.getTimeFormat(team.getTimerEnd()) : Utils.getTimeFormat(Main.getManager().getGame().getTimer())),
                         "§b§lDurée max: §r§7" + Utils.getTimeFormat(Main.getManager().getGame().getTime()),
                         "§7§l┈┈┈┈┈┈┈┈┈◦• ۞ •◦┈┈┈┈┈┈┈┈┈",
                         "§7",
@@ -370,7 +370,7 @@ public class Runnable extends BukkitRunnable {
                         "§r", "§r", "§r",
                         "§r",
                         "            §r\u0296",
-                        "§b§lTimer: §r§7" + Utils.getTimeFormat(time),
+                        "§b§lTimer: §r§7" + (team.isAllAchievementsDone() ? "Terminé en " + Utils.getTimeFormat(team.getTimerEnd()) : Utils.getTimeFormat(Main.getManager().getGame().getTimer())),
                         "§b§lDurée max: §r§7" + Utils.getTimeFormat(Main.getManager().getGame().getTime()),
                         "§7§l┈┈┈┈┈┈┈┈┈◦• ۞ •◦┈┈┈┈┈┈┈┈┈",
                         "§7",

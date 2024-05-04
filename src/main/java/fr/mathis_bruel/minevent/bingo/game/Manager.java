@@ -4,6 +4,8 @@ import fr.mathis_bruel.minevent.bingo.Main;
 import org.bukkit.Bukkit;
 import org.bukkit.Sound;
 
+import java.util.Date;
+
 public class Manager {
     private Game game;
     private Runnable runnable;
@@ -24,6 +26,8 @@ public class Manager {
         //TODO: Start
         game.setStatus(GameStatus.STARTING);
         Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "advancement revoke @a everything");
+        game.setStartTime(new Date());
+        game.save();
     }
 
     public void pause() {

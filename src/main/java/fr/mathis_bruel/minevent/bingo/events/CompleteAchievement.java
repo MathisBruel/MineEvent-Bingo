@@ -42,6 +42,8 @@ public class CompleteAchievement implements Listener {
                         team.sendSound(Sound.ITEM_TOTEM_USE, 1, 1);
                         team.sendTitle("§aTous les objectifs ont été accomplis !", "§7Bravo à toute l'équipe !");
                         team.sendMessage(Main.getPrefix() + "§7Bravo à toute l'équipe pour avoir accompli tous les objectifs !");
+                        team.setTimerEnd(Main.getManager().getGame().getTimer());
+                        team.save();
                         new BukkitRunnable() {
                             int i = 0;
                             @Override
