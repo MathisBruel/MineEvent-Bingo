@@ -31,6 +31,7 @@ public class Manager {
         this.runnable.setWeatherTime((int) Bukkit.getWorld("world").getTime());
         game.setStatus(GameStatus.PAUSED);
         sendBroadcast(Main.getPrefix() + "§7La partie a été mise en pause !");
+        sendSound(Sound.ITEM_GOAT_HORN_SOUND_0, 1, 1);
     }
 
     public void stop() {
@@ -40,11 +41,15 @@ public class Manager {
         sendBroadcast(Main.getPrefix() + "§7Merci d'avoir participé, vos résultats seront bientôt affichés au grand public.");
         sendBroadcast(Main.getPrefix() + "§7Vos récompenses vous seront bientôt distribuées.");
         sendTitle("§cLa partie est terminée !", "Merci d'avoir participé !");
+        sendSound(Sound.ENTITY_ENDER_DRAGON_DEATH, 1, 1);
     }
 
     public void resume() {
         //TODO: Resume
         game.setStatus(GameStatus.STARTED);
+        sendBroadcast(Main.getPrefix() + "§7La partie a été relancée !");
+        sendTitle("§aLa partie a été relancée !", "Bonne chance à tous !");
+        sendSound(Sound.ITEM_GOAT_HORN_SOUND_1, 1, 1);
     }
 
     public void save() {

@@ -1,6 +1,7 @@
 package fr.mathis_bruel.minevent.bingo.events;
 
 import fr.mathis_bruel.minevent.bingo.Main;
+import fr.mathis_bruel.minevent.bingo.game.GameStatus;
 import fr.mrmicky.fastboard.FastBoard;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
@@ -24,7 +25,7 @@ public class PlayerJoin implements Listener {
 
         Main.getInstance().setBoard(player, board);
 
-        if(Main.getManager().getGame().getLobby() != null && !player.isOp()) {
+        if(Main.getManager().getGame().getLobby() != null && !player.isOp() && Main.getManager().getGame().getStatus() == GameStatus.WAITING) {
             player.teleport(Main.getManager().getGame().getLobby());
         }
     }

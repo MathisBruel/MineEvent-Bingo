@@ -204,5 +204,14 @@ public class Team {
         this.lastAchievement = new Date();
         this.save();
     }
+
+    public boolean isAllAchievementsDone() {
+        for (Map.Entry<Achievements, Boolean> entry : this.achievements.entrySet()) {
+            if (!entry.getValue()) {
+                return false;
+            }
+        }
+        return true;
+    }
 }
 

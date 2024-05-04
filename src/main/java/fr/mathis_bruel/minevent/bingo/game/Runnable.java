@@ -270,7 +270,7 @@ public class Runnable extends BukkitRunnable {
 
             });
             time++;
-            if (time == Main.getManager().getGame().getTime()) {
+            if (time >= Main.getManager().getGame().getTime()) {
                 Main.getManager().stop();
                 Main.getManager().getGame().save();
             }
@@ -352,10 +352,13 @@ public class Runnable extends BukkitRunnable {
                 for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
                     Firework firework = (Firework) onlinePlayer.getLocation().getWorld().spawn(Utils.getPerfectLocation(onlinePlayer.getLocation()), Firework.class);
                     FireworkMeta fireworkMeta = firework.getFireworkMeta();
-                    fireworkMeta.setPower(Utils.randomInt(1,5));
                     fireworkMeta.addEffect(FireworkEffect.builder().withColor(Utils.rdmColor()).flicker(true).build());
+                    fireworkMeta.setPower(1);
                     firework.setFireworkMeta(fireworkMeta);
-                    firework.detonate();
+                    firework.setTicksLived(Utils.randomInt(2, 5));
+                    firework.setLife(Utils.randomInt(2, 5));
+
+
                 }
 
             }
@@ -383,9 +386,8 @@ public class Runnable extends BukkitRunnable {
 
                 String Header = "§r§c======= §9§l-=[ §r§6✪ §e§lBingo §r§6✪ §9§l]=- §r§c=======\n\n" +
                         "   §3Bienvenue à toi cher §6" + p.getName() + " §3!   \n" +
-                        "   §3Vous avez au total §6" + Utils.getTimeFormat(Main.getManager().getGame().getTime()) + " §3pour réaliser le Bingo.   \n" +
-                        "   §3Pour finir le Bingo, il vous faut compléter §6" + Achievements.values().length + " §3objectifs.   \n" +
-                        "   §3Bon courage !\n\n" +
+                        "   §3Vous avez complété §6" + team.getAchievementsDone() + " §3objectifs sur §6" + Achievements.values().length + "   \n" +
+                        "   §3Vos résultats seront bientôt affichés au grand public.   \n" +
                         "   §7Joueurs en ligne: §8" + Bukkit.getOnlinePlayers().size() + "   \n\n\n\n\n §r\u0296 \n";
 
                 String Footer = "\n\n§6§lCité MineEvent";
@@ -425,10 +427,6 @@ public class Runnable extends BukkitRunnable {
 
 
             });
-            time++;
-            if (time == Main.getManager().getGame().getTime()) {
-                Main.getManager().getGame().setStatus(GameStatus.STOPPED);
-            }
         }
 
     }
