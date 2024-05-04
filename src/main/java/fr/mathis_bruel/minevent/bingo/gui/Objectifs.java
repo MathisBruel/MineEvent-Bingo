@@ -34,6 +34,7 @@ public class Objectifs {
             List<String> lore = new ArrayList<>();
             lore.add(value.getDescription());
             if(t.getAchievements().get(value)){
+
                 lore.add("§aAccompli");
                 // set fake enchantment for glowing
                 meta.addEnchant(Enchantment.DAMAGE_ALL, 1, true);
