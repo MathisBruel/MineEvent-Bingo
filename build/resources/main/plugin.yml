@@ -1,0 +1,13 @@
+name: Bingo
+version: '1.0-SNAPSHOT'
+main: fr.mathis_bruel.minevent.bingo.Main
+api-version: '1.20'
+description: 'Binge | Mode de jeux officiel MineEvent pour la Cité'
+website: https://www.minevent.fr
+author: Mathis Bruel
+commands:
+  bingo:
+    description: 'Commande principale du plugin'
+    usage: '/bingo <subcommand>'
+    aliases:
+      - b
